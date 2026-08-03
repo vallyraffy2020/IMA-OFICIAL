@@ -1,0 +1,2387 @@
+/* =======================================================
+   INTERNATIONAL MASTERCHEF ACADEMY
+======================================================= */
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0d0d0d;
+    color:#ffffff;
+    overflow-x:hidden;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+a{
+    text-decoration:none;
+}
+
+ul{
+    list-style:none;
+}
+
+/* COLORS */
+:root{
+    --gold:#C8A24A;
+    --gold-light:#DFC16F;
+    --white:#ffffff;
+    --black:#0d0d0d;
+    --text:#d6d6d6;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+}
+
+/* ===========================
+   HEADER & NAVIGATION
+=========================== */
+.header{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    padding:25px 0;
+}
+
+.header .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* LOGO */
+.logo img{
+    height:82px;
+    width:auto;
+    transition:.35s ease;
+}
+
+.logo img:hover{
+    transform:scale(1.05);
+}
+
+/* NAVIGATION */
+.nav ul{
+    display:flex;
+    gap:35px;
+    align-items:center;
+}
+
+.nav ul li a{
+    color:#fff;
+    font-size:15px;
+    font-weight:500;
+    transition:.30s;
+    position:relative;
+}
+
+.nav ul li a:hover,
+.nav ul li a.active {
+    color:var(--gold);
+}
+
+.nav ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:var(--gold);
+    transition:.35s;
+}
+
+.nav ul li a:hover::after,
+.nav ul li a.active::after {
+    width:100%;
+}
+
+/* JOIN BUTTON */
+.join-btn{
+    color:#fff;
+    border:2px solid var(--gold);
+    padding:14px 28px;
+    border-radius:40px;
+    font-weight:600;
+    transition:.35s ease;
+}
+
+.join-btn:hover{
+    background:var(--gold);
+    color:#000;
+    box-shadow:0 10px 30px rgba(202,167,77,.25);
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+.hero{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    background:url("images/hero.jpg") center center/cover no-repeat;
+    display:flex;
+    align-items:center;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(0,0,0,.82) 0%,
+        rgba(0,0,0,.55) 45%,
+        rgba(0,0,0,.20) 100%
+    );
+}
+
+.hero-container{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    min-height:100vh;
+    width: 100%;
+}
+
+.hero-content{
+    max-width:720px;
+    animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero-content h1{
+    font-family:'Cinzel',serif;
+    font-size:76px;
+    line-height:.95;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:35px;
+}
+
+.white{ color:#fff; }
+.gold{ color:var(--gold); }
+
+.hero-content p{
+    color:var(--text);
+    font-size:20px;
+    line-height:1.8;
+    max-width:620px;
+    margin-bottom:45px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn-primary{
+    display:inline-block;
+    background:var(--gold);
+    color:#000;
+    padding:18px 38px;
+    border-radius:40px;
+    font-weight:700;
+    transition:.35s ease;
+}
+
+.btn-primary:hover{
+    background:var(--gold-light);
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(202,167,77,.35);
+}
+
+.btn-secondary{
+    display:inline-block;
+    color:#fff;
+    border:2px solid var(--gold);
+    padding:18px 38px;
+    border-radius:40px;
+    font-weight:700;
+    transition:.35s ease;
+}
+
+.btn-secondary:hover{
+    background:var(--gold);
+    color:#000;
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(202,167,77,.25);
+}
+
+/* =======================================================
+   RESPONSIVE (Meniu fix sus, fără pliere culisantă)
+======================================================= */
+
+/* LAPTOP */
+@media (max-width:1200px){
+    .hero-content h1{ font-size:64px; }
+    .nav ul{ gap:20px; }
+}
+
+/* TABLETĂ */
+@media (max-width:992px){
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .logo img{ height:70px; }
+    .nav ul{ gap:15px; }
+    .nav ul li a{ font-size:14px; }
+    .hero-content h1{ font-size:56px; }
+    .hero-content p{ font-size:18px; }
+}
+
+/* TELEFON (Meniul rămâne vizibil sus, pe linii curate) */
+@media (max-width:768px){
+    .header {
+        position: relative; /* Schimbat în relativ pe mobil pentru a nu acoperi textul Hero */
+        background: #0d0d0d;
+        padding: 20px 0;
+    }
+
+    .header .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .logo img {
+        height: 60px;
+    }
+
+    /* Permite link-urilor să se așeze pe 2 rânduri dacă nu au loc, perfect centrate */
+    .nav {
+        width: 100%;
+    }
+
+    .nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 20px; /* Distanță între rânduri și între litere */
+    }
+
+    .nav ul li a {
+        font-size: 15px;
+        padding: 5px 2px;
+    }
+
+    .join-btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        padding: 12px;
+    }
+
+    /* Ajustări secțiune Hero */
+    .hero {
+        text-align: center;
+        min-height: auto;
+        padding: 80px 0;
+    }
+
+    .hero-container {
+        min-height: auto;
+        justify-content: center;
+    }
+
+    .overlay {
+        background: rgba(0,0,0,0.75);
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+        line-height: 1.1;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        margin-bottom: 35px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+}
+
+/* TELEFOANE FOARTE MICI */
+@media (max-width:480px){
+    .logo img{ height:50px; }
+    .nav ul { gap: 10px 15px; }
+    .nav ul li a { font-size: 13px; }
+    .hero-content h1 { font-size:32px; }
+}
+
+/* SCROLLBAR & FOOTER */
+/* ... rămân neschimbate la fel ca în codul tău anterior ... */
+footer{ background:#050505; padding:40px 0; text-align:center; border-top:1px solid rgba(255,255,255,.08); }
+footer p{ color:#999; font-size:15px; }
+
+/* =======================================================
+   STILURI SPECIFICE PAGINILOR INTERNE (ABOUT, ETC)
+======================================================= */
+
+/* Un antet mai scund pentru paginile interne, ca să nu ocupe tot ecranul */
+.inner-hero {
+    position: relative;
+    width: 100%;
+    padding: 180px 0 100px 0; /* Spațiu sus pentru a nu fi acoperit de meniu */
+    background: url("images/hero.jpg") center center/cover no-repeat;
+    text-align: center;
+}
+
+.inner-hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 54px;
+    color: var(--gold);
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.inner-hero p {
+    font-size: 18px;
+    color: var(--text);
+    position: relative;
+    z-index: 2;
+}
+
+/* Grila inteligentă pentru conținut */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Două coloane egale pe PC */
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image  {
+
+    position: relative;
+}
+
+.about-image img {
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 2;
+}
+
+/* Chenar auriu decorativ în spatele imaginii */
+.image-border {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--gold);
+    top: 20px;
+    left: -20px;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.about-text-content h2 {
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.about-text-content .subtitle {
+    text-align: left;
+    color: var(--white);
+    font-size: 22px;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 30px;
+}
+
+/* Suprascriere pentru casetele text din pagina About (aliniere stânga) */
+.about-text-content .content-box {
+    margin-top: 25px;
+    padding: 35px;
+}
+
+.about-text-content .content-box p {
+    text-align: left;
+    font-size: 16px;
+}
+
+/* 📱 ADAPTARE PE MOBIL PENTRU PAGINA ABOUT */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr; /* Trece pe o singură coloană pe tablete și telefoane */
+        gap: 40px;
+    }
+
+    .about-image {
+        max-width: 500px;
+        margin: 0 auto 20px auto; /* Centrează imaginea pe mobil */
+    }
+
+    .image-border {
+        top: 15px;
+        left: -15px; /* Ajustare chenar decorativ pe ecrane mici */
+    }
+
+    .about-text-content h2, 
+    .about-text-content .subtitle {
+        text-align: center; /* Centrează titlurile pe mobil */
+    }
+
+    .about-text-content .content-box p {
+        text-align: center; /* Centrează textul din casete pe mobil pentru un aspect ordonat */
+    }
+
+    .inner-hero h1 {
+        font-size: 40px;
+    }
+}
+
+/* =======================================================
+   ABOUT PAGE - PREMIUM CARDS
+======================================================= */
+
+.about-text-content{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+}
+
+.content-box{
+
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.05),
+        rgba(255,255,255,.02)
+    );
+
+    border:1px solid rgba(200,162,74,.25);
+
+    border-radius:18px;
+
+    padding:30px;
+
+    transition:.35s ease;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+.content-box:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--gold);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.45);
+
+}
+
+.content-box h3{
+
+    font-family:'Cinzel',serif;
+
+    color:var(--gold);
+
+    font-size:28px;
+
+    margin-bottom:18px;
+
+    letter-spacing:1px;
+
+}
+
+.content-box p{
+
+    color:#E6E6E6;
+
+    font-size:17px;
+
+    line-height:1.9;
+
+}
+
+/* =======================================================
+   ABOUT IMAGE - PREMIUM
+======================================================= */
+
+.about-image{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    border:1px solid rgba(200,162,74,.25);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+.about-image > img{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+    object-fit:cover;
+
+    transition:transform .6s ease;
+
+}
+
+.about-image:hover > img{
+
+    transform:scale(1.05);
+
+}
+
+/* Ramă interioară aurie */
+
+.about-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:18px;
+    left:18px;
+    right:18px;
+    bottom:18px;
+
+    border:1px solid rgba(200,162,74,.35);
+
+    border-radius:14px;
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+/* Reflexie discretă */
+
+.about-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:60%;
+    height:100%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.18),
+        transparent
+    );
+
+    transition:1.2s;
+
+}
+
+.about-image:hover::after{
+
+    left:160%;
+
+}
+
+/* =======================================================
+   ABOUT TITLE
+======================================================= */
+
+.section-title{
+
+    margin-bottom:45px;
+
+}
+
+.section-mini-title{
+
+    display:inline-block;
+
+    color:var(--gold);
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+}
+
+.section-title h2{
+
+    font-family:'Cinzel',serif;
+
+    font-size:52px;
+
+    line-height:1.1;
+
+    color:#fff;
+
+    margin-bottom:18px;
+
+}
+
+.section-title h2 span{
+
+    color:var(--gold);
+
+}
+
+.section-title .subtitle{
+
+    font-size:20px;
+
+    color:#d8d8d8;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+/*======================================================
+    ABOUT LOGO
+======================================================*/
+
+.about-logo{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:30px;
+
+}
+
+.about-logo img{
+
+    width:120px;
+
+    height:auto;
+
+    filter:drop-shadow(0 0 15px rgba(200,162,74,.35));
+
+    transition:.35s;
+
+}
+
+.about-logo img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ABOUT STATS */
+
+.about-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.stat{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(200,162,74,.25);
+    border-radius:12px;
+    padding:18px 10px;
+    text-align:center;
+    transition:.3s;
+}
+
+.stat:hover{
+    transform:translateY(-5px);
+    border-color:var(--gold);
+}
+
+.stat h3{
+    color:var(--gold);
+    font-size:30px;
+    margin-bottom:8px;
+    font-family:'Cinzel',serif;
+}
+
+.stat p{
+    color:#ddd;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+    .about-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:480px){
+    .about-stats{
+        grid-template-columns:1fr;
+    }
+}
+
+/* =======================================================
+   STILURI SPECIFICE PAGINII MEMBERSHIP
+======================================================= */
+
+.section-desc {
+    margin-bottom: 60px !important;
+}
+
+/* Grila de carduri: 3 pe PC, 1 pe Mobil */
+.membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Card Standard */
+.tier-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.35s ease;
+}
+
+.tier-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200, 162, 74, 0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Card Evidențiat (Gold/Professional) */
+.tier-card.featured {
+    background: linear-gradient(145deg, rgba(200, 162, 74, 0.08) 0%, rgba(13, 13, 13, 0.2) 100%);
+    border: 2px solid var(--gold);
+    position: relative;
+    transform: scale(1.03);
+}
+
+.tier-card.featured:hover {
+    box-shadow: 0 20px 40px rgba(200, 162, 74, 0.15);
+}
+
+/* Elemente Card */
+.tier-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tier-header h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 10px;
+}
+
+.tier-card.featured .tier-header h3 {
+    color: var(--gold);
+}
+
+.tier-badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    padding: 6px 16px;
+    font-size: 13px;
+    border-radius: 30px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.tier-badge-featured {
+    background: var(--gold);
+    color: #000;
+    padding: 6px 16px;
+    font-size: 13px;
+    border-radius: 30px;
+    display: inline-block;
+    font-weight: 700;
+}
+
+/* Listă Beneficii */
+.tier-features {
+    margin-bottom: 40px;
+}
+
+.tier-features li {
+    font-size: 15px;
+    color: var(--text);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    padding-left: 25px;
+    text-align: left;
+}
+
+/* Adăugare o bulină aurie discretă în fața beneficiilor */
+.tier-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Butoane Carduri */
+.btn-tier {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-tier:hover {
+    background: var(--white);
+    color: #000;
+    border-color: var(--white);
+}
+
+.btn-tier-featured {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    background: var(--gold);
+    color: #000;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-tier-featured:hover {
+    background: var(--gold-light);
+    box-shadow: 0 10px 25px rgba(200, 162, 74, 0.3);
+}
+
+/* 📱 RESPONSIVE MEMBERSHIP */
+@media (max-width: 992px) {
+    .membership-grid {
+        grid-template-columns: 1fr; /* Trece pe o singură coloană pe ecrane mai mici */
+        gap: 40px;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    
+    .tier-card.featured {
+        transform: scale(1); /* Eliminăm mărirea pe mobil pentru a se alinia perfect */
+    }
+}
+
+/* =======================================================
+   STILURI SPECIFICE PAGINII ACADEMY
+======================================================= */
+
+/* Grila de programe: 3 pe PC, 1 pe Mobil */
+.academy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 20px;
+}
+
+.program-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    overflow: hidden; /* Taie colțurile imaginii să se potrivească cu cardul */
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s ease;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Imaginea programului */
+.program-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.program-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Face ca imaginea să umple zona fără să se deformeze */
+    transition: transform 0.5s ease;
+}
+
+.program-card:hover .program-image img {
+    transform: scale(1.08); /* Efect discret de zoom la hover */
+}
+
+/* Eticheta de pe imagine (Masterclass, Workshop etc.) */
+.program-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--gold);
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* Zona de text a cardului */
+.program-info {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Forțează butoanele să se alinieze jos chiar dacă textul diferă ca lungime */
+}
+
+.program-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.program-info p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    text-align: left; /* Aliniere text la stânga pentru lizibilitate în card */
+    margin-bottom: 25px;
+}
+
+/* Informații suplimentare (Durată, Nivel) */
+.program-meta {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 15px;
+    margin-bottom: 25px;
+}
+
+.program-meta span {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Butonul din card */
+.btn-program {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin-top: auto; /* Împinge butonul la baza cardului */
+}
+
+.btn-program:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+/* 📱 RESPONSIVE ACADEMY */
+@media (max-width: 992px) {
+    .academy-grid {
+        grid-template-columns: 1fr; /* Trece pe o singură coloană pe tabletă și mobil */
+        gap: 35px;
+        max-width: 450px;
+        margin: 30px auto 0 auto;
+    }
+    
+    .program-image {
+        height: 200px; /* Imagine ușor mai scundă pe mobil */
+    }
+}
+
+/* =======================================================
+   FOUNDING MEMBERS
+======================================================= */
+
+.members-section{
+    padding:100px 0;
+}
+
+.member-card{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    background:#111;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.member-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--gold);
+    box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+
+.member-photo{
+    background:#000;
+}
+
+.member-photo img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+
+.member-content{
+    padding:45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.member-country{
+    display:inline-block;
+    width:fit-content;
+    background:rgba(212,175,55,.15);
+    color:var(--gold);
+    border:1px solid rgba(212,175,55,.35);
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.member-content h3{
+    font-family:"Cinzel",serif;
+    font-size:34px;
+    color:#fff;
+    margin-bottom:10px;
+}
+
+.member-content h4{
+    color:var(--gold);
+    font-size:18px;
+    margin-bottom:25px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.member-content p{
+    color:var(--text);
+    line-height:1.9;
+    font-size:16px;
+}
+
+@media(max-width:900px){
+
+.member-card{
+    grid-template-columns:1fr;
+}
+
+.member-photo{
+    height:420px;
+}
+
+.member-content{
+    padding:30px;
+}
+
+.member-content h3{
+    font-size:28px;
+}
+
+}
+
+/* ==========================================================
+   ACADEMY PAGE
+========================================================== */
+
+.president-section{
+    padding:100px 0;
+}
+
+.section-header{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-header h2{
+    font-family:'Cinzel',serif;
+    font-size:48px;
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.section-header h2 span{
+    color:var(--gold);
+}
+
+.subtitle{
+    max-width:750px;
+    margin:auto;
+    color:#bdbdbd;
+    line-height:1.8;
+}
+
+.president-wrapper{
+    display:grid;
+    grid-template-columns:380px 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.president-photo{
+    border-radius:20px;
+    overflow:hidden;
+    border:2px solid rgba(212,175,55,.25);
+}
+
+.president-photo img{
+    width:100%;
+    display:block;
+}
+
+.president-content{
+    background:#111;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:20px;
+    padding:50px;
+}
+
+.president-content h3{
+    font-family:'Cinzel',serif;
+    color:#fff;
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.president-content p{
+    color:#cfcfcf;
+    line-height:1.9;
+    margin-bottom:22px;
+}
+
+.president-signature{
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:25px;
+}
+
+.president-signature h4{
+    color:var(--gold);
+    font-size:26px;
+    margin-bottom:6px;
+}
+
+.president-signature span{
+    display:block;
+    color:#fff;
+    font-weight:600;
+}
+
+.president-signature small{
+    color:#999;
+}
+
+/* ========================================================== */
+
+.academy-section{
+    padding:100px 0;
+}
+
+.members-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.profile-card{
+    background:#111;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    transition:.35s;
+}
+
+.profile-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--gold);
+    box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+
+.profile-image{
+    position:relative;
+    height:420px;
+    overflow:hidden;
+}
+
+.profile-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.45s;
+}
+
+.profile-card:hover .profile-image img{
+    transform:scale(1.05);
+}
+
+.profile-info{
+    padding:35px;
+    text-align:center;
+}
+
+.profile-country{
+    display:inline-block;
+    background:rgba(212,175,55,.12);
+    color:var(--gold);
+    border:1px solid rgba(212,175,55,.30);
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.profile-info h3{
+    font-family:'Cinzel',serif;
+    color:#fff;
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.gold-line{
+    width:70px;
+    height:3px;
+    background:var(--gold);
+    margin:0 auto 22px;
+}
+
+.profile-info h4{
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.profile-info p{
+    color:#bdbdbd;
+    line-height:1.7;
+}
+
+/* ========================================================== */
+
+footer{
+    margin-top:100px;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:35px 0;
+    text-align:center;
+}
+
+/* ========================================================== */
+
+@media(max-width:1100px){
+
+.members-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.president-wrapper{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.members-grid{
+    grid-template-columns:1fr;
+}
+
+.section-header h2{
+    font-size:34px;
+}
+
+.president-content{
+    padding:30px;
+}
+
+.profile-image{
+    height:360px;
+}
+
+}
+
+/* ==========================================================
+   ACADEMY PAGE
+========================================================== */
+
+.academy-hero{
+    position:relative;
+    padding:140px 0;
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url("images/hero.jpg") center/cover;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-mini{
+    display:inline-block;
+    color:var(--gold);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.hero-content h1{
+    font-family:'Cinzel',serif;
+    font-size:64px;
+    color:#fff;
+    margin-bottom:25px;
+}
+
+.hero-content h1 span{
+    color:var(--gold);
+}
+
+.hero-content p{
+    color:#ddd;
+    font-size:20px;
+}
+
+/* ========================================================== */
+
+.academy-title{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.academy-title h2{
+
+    font-family:'Cinzel',serif;
+
+    font-size:46px;
+
+    color:#fff;
+
+}
+
+.academy-title h2 span{
+
+    color:var(--gold);
+
+}
+
+.academy-title p{
+
+    color:#bdbdbd;
+
+    max-width:750px;
+
+    margin:20px auto 0;
+
+    line-height:1.8;
+
+}
+
+/* ========================================================== */
+
+.president-section{
+
+    padding:100px 0;
+
+}
+
+.president-area{
+
+    display:grid;
+
+    grid-template-columns:380px 1fr;
+
+    gap:60px;
+
+    align-items:center;
+
+}
+
+.president-image{
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    border:2px solid rgba(212,175,55,.30);
+
+}
+
+.president-image img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+.president-text{
+
+    background:#111;
+
+    border-radius:20px;
+
+    padding:45px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.president-text h3{
+
+    font-family:'Cinzel',serif;
+
+    color:#fff;
+
+    margin-bottom:25px;
+
+}
+
+.president-text p{
+
+    color:#d5d5d5;
+
+    line-height:1.9;
+
+    margin-bottom:20px;
+
+}
+
+.president-sign{
+
+    margin-top:35px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    padding-top:20px;
+
+}
+
+.president-sign h4{
+
+    color:var(--gold);
+
+    font-size:28px;
+
+}
+
+.president-sign span{
+
+    color:#fff;
+
+    display:block;
+
+    margin-top:8px;
+
+}
+
+.president-sign small{
+
+    color:#999;
+
+}
+
+/* ========================================================== */
+
+.founders-section,
+.board-section{
+
+    padding:100px 0;
+
+}
+
+.founders-gallery,
+.board-gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:50px;
+
+}
+
+.board-gallery{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+/* ========================================================== */
+
+.founder-card,
+.board-card{
+
+    background:#111;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+
+}
+
+.founder-card:hover,
+.board-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--gold);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.50);
+
+}
+
+.founder-card img,
+.board-card img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+.founder-info,
+.board-info{
+
+    padding:30px;
+
+    text-align:center;
+
+}
+
+.founder-info h3,
+.board-info h3{
+
+    font-family:'Cinzel',serif;
+
+    color:#fff;
+
+    font-size:28px;
+
+    margin-bottom:12px;
+
+}
+
+.founder-info span,
+.board-info span{
+
+    color:var(--gold);
+
+    display:block;
+
+    margin-bottom:15px;
+
+}
+
+.founder-info p,
+.board-info p{
+
+    color:#d5d5d5;
+
+    font-size:17px;
+
+}
+
+/* ========================================================== */
+
+footer{
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    margin-top:100px;
+
+    padding:35px 0;
+
+    text-align:center;
+
+}
+
+/* ========================================================== */
+
+@media(max-width:1100px){
+
+.president-area{
+
+    grid-template-columns:1fr;
+
+}
+
+.board-gallery{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+
+    font-size:42px;
+
+}
+
+.founders-gallery,
+.board-gallery{
+
+    grid-template-columns:1fr;
+
+}
+
+.president-text{
+
+    padding:30px;
+
+}
+
+}
+
+/* ==========================================================
+   INTERNATIONAL PRESIDENTS
+========================================================== */
+
+.international-presidents{
+
+    padding:120px 0;
+
+}
+
+.presidents-gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:45px;
+
+    margin-top:60px;
+
+}
+
+.president-poster{
+
+    background:#111;
+
+    border:2px solid rgba(212,175,55,.18);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    transition:all .35s ease;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+
+}
+
+.president-poster:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#D4AF37;
+
+    box-shadow:0 25px 60px rgba(212,175,55,.20);
+
+}
+
+.president-poster img{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+/* Tablet */
+
+@media(max-width:1100px){
+
+.presidents-gallery{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+/* Telefon */
+
+@media(max-width:768px){
+
+.presidents-gallery{
+
+    grid-template-columns:1fr;
+
+}
+
+.president-poster{
+
+    max-width:430px;
+
+    margin:auto;
+
+}
+
+}
+
+/* ==========================================================
+   CERTIFICATION PAGE
+========================================================== */
+
+.certification-section{
+
+    padding:120px 0;
+
+}
+
+.certification-gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:40px;
+
+    margin-top:60px;
+
+}
+
+.certification-card{
+
+    background:#111;
+
+    border:2px solid rgba(212,175,55,.20);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    transition:all .35s ease;
+
+    box-shadow:0 18px 45px rgba(0,0,0,.45);
+
+}
+
+.certification-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#D4AF37;
+
+    box-shadow:0 25px 60px rgba(212,175,55,.20);
+
+}
+
+.certification-card img{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:1100px){
+
+.certification-gallery{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.certification-gallery{
+
+    grid-template-columns:1fr;
+
+}
+
+.certification-card{
+
+    max-width:450px;
+
+    margin:auto;
+
+}
+
+}
+
+/* ==========================================================
+   OFFICIAL PARTNERS
+========================================================== */
+
+.official-partners{
+
+    background:#ffffff;
+
+    padding:100px 0;
+
+}
+
+.official-partners .academy-title{
+
+    margin-bottom:60px;
+
+}
+
+.official-partners .academy-title h2{
+
+    color:#111;
+
+}
+
+.official-partners .academy-title p{
+
+    color:#555;
+
+}
+
+.partners-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:40px;
+
+    align-items:center;
+
+}
+
+.partner-logo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    min-height:180px;
+
+    transition:all .35s ease;
+
+}
+
+.partner-logo:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.partner-logo img{
+
+    max-width:220px;
+
+    max-height:110px;
+
+    width:auto;
+
+    height:auto;
+
+    object-fit:contain;
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:992px){
+
+    .partners-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .partners-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ==========================================================
+   GALLERY PAGE
+========================================================== */
+
+.gallery-section{
+
+    padding:120px 0;
+
+}
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+
+    margin-top:60px;
+
+}
+
+.gallery-item{
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    border:2px solid rgba(212,175,55,.18);
+
+    background:#111;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+
+    transition:all .35s ease;
+
+}
+
+.gallery-item:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#D4AF37;
+
+    box-shadow:0 25px 60px rgba(212,175,55,.25);
+
+}
+
+.gallery-item img{
+
+    display:block;
+
+    width:100%;
+
+    height:300px;
+
+    object-fit:cover;
+
+    transition:transform .45s ease;
+
+}
+
+.gallery-item:hover img{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:1100px){
+
+.gallery-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.gallery-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.gallery-item{
+
+    max-width:450px;
+
+    margin:auto;
+
+}
+
+.gallery-item img{
+
+    height:280px;
+
+}
+
+}
+
+/* Fotografii care trebuie afișate integral */
+
+.contain-image img{
+
+    object-fit: contain !important;
+
+    background: #111;
+
+}
+
+/* ==========================================================
+   JOIN ACADEMY
+========================================================== */
+
+.join-section{
+
+    padding:120px 0;
+
+}
+
+.join-form{
+
+    max-width:1100px;
+
+    margin:60px auto 0;
+
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.form-group label{
+
+    color:var(--gold);
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    padding:16px 18px;
+
+    border:1px solid rgba(212,175,55,.30);
+
+    border-radius:12px;
+
+    background:#111;
+
+    color:#fff;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.30s;
+
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    border-color:var(--gold);
+
+    box-shadow:0 0 12px rgba(212,175,55,.25);
+
+}
+
+.form-group textarea{
+
+    resize:vertical;
+
+}
+
+.full-width{
+
+    margin-top:35px;
+
+}
+
+.checkbox{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    margin:35px 0;
+
+    color:#ddd;
+
+}
+
+.checkbox input{
+
+    margin-top:5px;
+
+}
+
+.join-form .btn-primary{
+
+    width:100%;
+
+    padding:18px;
+
+    font-size:18px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:768px){
+
+.form-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.join-form{
+
+    margin-top:40px;
+
+}
+
+}
+
+/* ==========================================================
+   CONTACT PAGE
+========================================================== */
+
+.contact-section{
+
+    padding:120px 0 70px;
+
+}
+
+.contact-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:40px;
+
+}
+
+.contact-card{
+
+    background:#111;
+
+    border:1px solid rgba(212,175,55,.20);
+
+    border-radius:22px;
+
+    padding:40px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+}
+
+.contact-card h3{
+
+    font-family:'Cinzel',serif;
+
+    color:var(--gold);
+
+    margin-bottom:30px;
+
+    font-size:30px;
+
+}
+
+.contact-item{
+
+    margin-bottom:25px;
+
+    padding-bottom:20px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.contact-item:last-child{
+
+    border-bottom:none;
+
+    margin-bottom:0;
+
+}
+
+.contact-item strong{
+
+    display:block;
+
+    color:#fff;
+
+    margin-bottom:8px;
+
+    font-size:16px;
+
+}
+
+.contact-item p{
+
+    color:#cfcfcf;
+
+    line-height:1.8;
+
+}
+
+.contact-item a{
+
+    color:var(--gold);
+
+    text-decoration:none;
+
+    transition:.30s;
+
+}
+
+.contact-item a:hover{
+
+    color:#ffffff;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:900px){
+
+.contact-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.contact-card{
+
+    padding:30px;
+
+}
+
+}
