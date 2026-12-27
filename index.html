@@ -166,7 +166,15 @@ footer .f-values{font-family:"Cormorant Garamond",serif;font-style:italic;font-s
 .lang-toggle button{appearance:none;border:0;background:transparent;color:#e8dcc0;font:500 12px/1 Jost,Arial,sans-serif;letter-spacing:.14em;padding:8px 11px;border-radius:999px;cursor:pointer;min-height:32px}
 .lang-toggle button[aria-pressed="true"]{background:linear-gradient(135deg,#e3c878,#b8912a);color:#050a18}
 .lang-toggle button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:640px){body>nav:first-of-type{gap:10px!important;font-size:11px!important;padding:10px 8px!important}.lang-toggle{order:10}.lang-toggle button{padding:8px 12px}}
+/* Butonul stă pe rând separat, centrat sub meniu, iar eroul primește spațiu
+   suficient deasupra stemei ca meniul + butonul să nu acopere logo-ul. */
+.lang-row{flex:0 0 100%;order:10;display:flex;justify-content:center;margin-top:2px}
+#intrarea .top{padding-top:calc(164px + env(safe-area-inset-top,0px))}
+@media(max-width:640px){
+  body>nav:first-of-type{gap:10px!important;font-size:11px!important;padding:10px 8px!important}
+  .lang-toggle button{padding:8px 12px}
+  #intrarea .top{padding-top:calc(204px + env(safe-area-inset-top,0px))}
+}
 </style>
 </head>
 <body><nav style="position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:14px 10px;background:linear-gradient(rgba(5,8,20,.88),rgba(5,8,20,0));font-family:Jost,Arial,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase">
@@ -177,7 +185,7 @@ footer .f-values{font-family:"Cormorant Garamond",serif;font-style:italic;font-s
 <a data-i18n="navContact" href="contact.html" style="color:#e8dcc0;text-decoration:none">Contact</a>
 <a href="https://muse.ai/s/magazin-ima-dxe6xksxcxyhxgft/cQYvLnnA7rLHhUeoKmH31eIY0BtXkzY-NUL7dQTBcFQ" target="_blank" rel="noopener" style="color:#f5eedd;text-decoration:none" data-i18n="navShop">Magazin / Shop</a>
     
-<span class="lang-toggle" role="group" aria-label="Limba / Language"><button type="button" data-lang="ro" aria-pressed="true">RO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+<div class="lang-row"><span class="lang-toggle" role="group" aria-label="Limba / Language"><button type="button" data-lang="ro" aria-pressed="true">RO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span></div>
 </nav>
 
 <nav class="dots" aria-label="Capitole">
